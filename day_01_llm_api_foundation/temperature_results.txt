@@ -1,0 +1,24 @@
+
+============================================================
+Temperature = 0.0
+============================================================
+Response: Một sự thật thú vị về Việt Nam là đất nước này có một hệ thống hang động lớn nhất thế giới, đó là hang Sơn Đoòng. Hang Sơn Đoòng nằm trong Vườn quốc gia Phong Nha-Kẻ Bàng, tỉnh Quảng Bình. Hang động này được phát hiện vào năm 1991 bởi một người dân địa phương tên là Hồ Khanh, nhưng mãi đến năm 2009, một đoàn thám hiểm người Anh mới chính thức khảo sát và công bố về kích thước khổng lồ của nó. Hang Sơn Đoòng có chiều dài hơn 5 km, cao 200 m và rộng 150 m, đủ lớn để chứa cả một tòa nhà chọc trời 40 tầng. Bên trong hang có cả một hệ sinh thái riêng với rừng cây, sông ngầm và các loài động thực vật độc đáo.
+Latency: 3.02s
+
+============================================================
+Temperature = 0.5
+============================================================
+Response: Một sự thật thú vị về Việt Nam là đất nước này có hệ thống hang động lớn nhất thế giới, Hang Sơn Đoòng. Hang Sơn Đoòng nằm trong Vườn quốc gia Phong Nha-Kẻ Bàng, tỉnh Quảng Bình. Hang động này được phát hiện vào năm 1991 bởi một người dân địa phương tên là Hồ Khanh và sau đó được khám phá chi tiết bởi một đoàn thám hiểm người Anh vào năm 2009. Hang Sơn Đoòng có kích thước khổng lồ với chiều dài hơn 5 km, cao 200 mét và rộng 150 mét, đủ lớn để chứa cả một tòa nhà chọc trời 40 tầng. Điều này làm cho Hang Sơn Đoòng trở thành một điểm đến hấp dẫn cho những người yêu thích thám hiểm và du lịch mạo hiểm từ khắp nơi trên thế giới.
+Latency: 3.04s
+
+============================================================
+Temperature = 1.0
+============================================================
+Response: Một sự thật thú vị về Việt Nam là quốc gia này là một trong những nước sản xuất cà phê lớn nhất thế giới. Đứng thứ hai chỉ sau Brazil, Việt Nam nổi tiếng với cà phê Robusta, chiếm phần lớn sản lượng cà phê của đất nước. Cà phê Việt Nam có hương vị đậm đà và thường được pha chế theo phong cách độc đáo với cà phê phin, kết hợp cùng sữa đặc để tạo nên món cà phê sữa đá nổi tiếng. Điều này không chỉ tạo ra một nét văn hóa ẩm thực đặc trưng mà còn đóng góp đáng kể vào nền kinh tế Việt Nam.
+Latency: 3.17s
+
+============================================================
+Temperature = 1.5
+============================================================
+Response: Một sự thật thú vị về Việt Nam là đất nước này sở hữu một trong những hệ thống hang động lớn nhất thế giới, đó là hang Sơn Đoòng. Hang này nằm trong Vườn quốc gia Phong Nha-Kẻ Bàng, thuộc tỉnh Quảng Bình. Sơn Đoòng được coi là hang động tự nhiên lớn nhất thế giới, với chiều cao đủ để chứa một tòa nhà 40 tầng và có hệ sinh thái độc đáo riêng bên trong. Hang được phát hiện lần đầu vào năm 1991 bởi một người dân địa phương và được nhóm thám hiểm người Anh khám phá kỹ lưỡng vào năm 2009. Các cấu trúc thạch nhũ, măng đá, và các khu rừng nguyên sinh bên trong hang mang đến cho du khách một trải nghiệm kỳ thú và ấn tượng.
+Latency: 3.23s

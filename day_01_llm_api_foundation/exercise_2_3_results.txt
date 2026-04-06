@@ -1,0 +1,21 @@
+============================================================
+Bài tập 2.3 — Streaming vs Non-streaming
+============================================================
+
+Prompt: Giải thích ngắn gọn blockchain là gì và ứng dụng của nó.
+
+------------------------------------------------------------
+NON-STREAMING:
+  Thời gian chờ (user phải đợi toàn bộ): 8.94s
+  Response: Blockchain là một công nghệ lưu trữ và truyền tải thông tin dưới dạng các khối (blocks) được liên kết với nhau theo trình tự thời gian. Mỗi khối chứa một danh sách các giao dịch và một mã hash của khố...
+
+------------------------------------------------------------
+STREAMING:
+  Thời gian đến token đầu tiên:          0.50s
+  Tổng thời gian stream:                  3.42s
+  Response: Blockchain là một công nghệ cơ sở dữ liệu phân tán, trong đó dữ liệu được lưu trữ trong các khối (blocks) và các khối này được liên kết với nhau theo chuỗi (chain), tạo thành một chuỗi không thể thay ...
+
+------------------------------------------------------------
+SO SÁNH:
+  Non-streaming: user đợi 8.94s mới thấy bất kỳ text nào
+  Streaming: user thấy text sau 0.50s (nhanh hơn 8.44s)

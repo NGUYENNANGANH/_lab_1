@@ -11,6 +11,7 @@ Instructions:
 
 import os
 import time
+import openai
 from typing import Any, Callable
 
 # ---------------------------------------------------------------------------
@@ -54,7 +55,32 @@ def call_openai(
     """
     # TODO: import OpenAI, create client, call chat.completions.create,
     #       measure start/end time, return (response_text, latency)
-    raise NotImplementedError("Implement call_openai")
+    # raise NotImplementedError("Implement call_openai")
+    client = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+    #bat dau do thoi gian 
+    start_time = time.time()
+
+    # goi api 
+    response = client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "user", "content": prompt},
+        ],
+        temperature=temperature,
+        top_p=top_p,
+        max_tokens=max_tokens,
+    )
+    
+    #ket thuc do thoi gian 
+    end_time = time.time()
+    latency = end_time - start_time
+    response_text = response.choices[0].message.content
+    return response_text, latency
+    
+
+
+
 
 
 # ---------------------------------------------------------------------------
@@ -83,7 +109,33 @@ def call_openai_mini(
         Reuse call_openai() by passing model=OPENAI_MINI_MODEL.
     """
     # TODO: call call_openai with model=OPENAI_MINI_MODEL
-    raise NotImplementedError("Implement call_openai_mini")
+   # raise NotImplementedError("Implement call_openai_mini")
+    client = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+    #bat dau do thoi gian 
+    start_time = time.time()
+
+    # goi api 
+    response = client.chat.completions.create(
+        model=OPENAI_MINI_MODEL,
+        messages=[
+            {"role": "user", "content": prompt},
+        ],
+        temperature=temperature,
+        top_p=top_p,
+        max_tokens=max_tokens,
+    )
+    
+    #ket thuc do thoi gian 
+    end_time = time.time()
+    latency = end_time - start_time
+    response_text = response.choices[0].message.content
+    return response_text, latency
+
+
+
+
+
 
 
 # ---------------------------------------------------------------------------
@@ -110,7 +162,22 @@ def compare_models(prompt: str) -> dict:
         (0.75 words ≈ 1 token is a rough approximation)
     """
     # TODO: call call_openai and call_openai_mini, assemble and return the dict
-    raise NotImplementedError("Implement compare_models")
+    # raise NotImplementedError("Implement compare_models")
+    # Gọi GPT-4o
+    gpt4o_response, gpt4o_latency = call_openai(prompt)
+    # Gọi GPT-4o-mini
+    mini_response, mini_latency = call_openai_mini(prompt)
+    # Tính chi phí ước tính cho GPT-4o
+    gpt4o_cost_estimate = (len(gpt4o_response.split()) / 0.75) / 1000 * COST_PER_1K_OUTPUT_TOKENS["gpt-4o"]
+    return {
+        "gpt4o_response": gpt4o_response,
+        "mini_response": mini_response,
+        "gpt4o_latency": gpt4o_latency,
+        "mini_latency": mini_latency,
+        "gpt4o_cost_estimate": gpt4o_cost_estimate,
+    }
+
+
 
 
 # ---------------------------------------------------------------------------
@@ -135,7 +202,43 @@ def streaming_chatbot() -> None:
         - Trim history to the last 3 turns: history = history[-3:]
     """
     # TODO: enter while-loop, read user input, stream response, maintain history
-    raise NotImplementedError("Implement streaming_chatbot")
+    # raise NotImplementedError("Implement streaming_chatbot")
+    client = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+    history = []
+
+    while True:
+        # Nhận input
+        user_input = input("\nYou: ")
+        if user_input.lower() in ("quit", "exit"):
+            print("Goodbye!")
+            break
+
+        # Thêm tin nhắn user vào history
+        history.append({"role": "user", "content": user_input})
+
+        # Gọi API với stream=True
+        stream = client.chat.completions.create(
+            model=OPENAI_MODEL,
+            messages=history,
+            stream=True,
+        )
+
+        # In từng chunk
+        print("Assistant: ", end="", flush=True)
+        full_response = ""
+        for chunk in stream:
+            delta = chunk.choices[0].delta.content or ""
+            print(delta, end="", flush=True)
+            full_response += delta
+        print()  # xuống dòng sau khi stream xong
+
+        # Lưu response vào history
+        history.append({"role": "assistant", "content": full_response})
+
+        # Giữ 3 lượt gần nhất (mỗi lượt = 1 user + 1 assistant = 2 message)
+        history = history[-6:]
+
+
 
 
 # ---------------------------------------------------------------------------
@@ -162,7 +265,14 @@ def retry_with_backoff(
         The last exception raised by fn() after all retries are exhausted.
     """
     # TODO: implement retry loop with exponential backoff
-    raise NotImplementedError("Implement retry_with_backoff")
+    # raise NotImplementedError("Implement retry_with_backoff")
+    for attempt in range(max_retries + 1):
+        try:
+            return fn()
+        except Exception as e:
+            if attempt == max_retries:
+                raise
+            time.sleep(base_delay * (2 ** attempt))
 
 
 # ---------------------------------------------------------------------------
@@ -180,7 +290,13 @@ def batch_compare(prompts: list[str]) -> list[dict]:
         key "prompt" containing the original prompt string.
     """
     # TODO: iterate over prompts, call compare_models, add "prompt" key
-    raise NotImplementedError("Implement batch_compare")
+    # raise NotImplementedError("Implement batch_compare")
+    results = []
+    for prompt in prompts:
+        result = compare_models(prompt)
+        result["prompt"] = prompt
+        results.append(result)
+    return results
 
 
 # ---------------------------------------------------------------------------
@@ -201,7 +317,20 @@ def format_comparison_table(results: list[dict]) -> str:
         Truncate long text to 40 characters for readability.
     """
     # TODO: build and return a formatted table string
-    raise NotImplementedError("Implement format_comparison_table")
+    # raise NotImplementedError("Implement format_comparison_table")
+    def truncate(text, length=40):
+        text = str(text)
+        return text[:length] + "..." if len(text) > length else text
+
+    header = f"{'Prompt':<42} | {'GPT-4o Response':<42} | {'Mini Response':<42} | {'GPT-4o Latency':<15} | {'Mini Latency':<15}"
+    separator = "-" * len(header)
+    lines = [header, separator]
+
+    for r in results:
+        line = f"{truncate(r['prompt']):<42} | {truncate(r['gpt4o_response']):<42} | {truncate(r['mini_response']):<42} | {r['gpt4o_latency']:<15.4f} | {r['mini_latency']:<15.4f}"
+        lines.append(line)
+
+    return "\n".join(lines)
 
 
 # ---------------------------------------------------------------------------
